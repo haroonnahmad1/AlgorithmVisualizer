@@ -1,0 +1,119 @@
+# Grid Algorithm Visualizer
+
+This is a small JavaFX app that lets you see how classic pathfinding algorithms explore a grid.
+
+You can draw walls, move the start and goal, switch algorithms, and watch the search step through the grid in real time.
+
+---
+
+## Features
+
+- Visualizes BFS, DFS, and Dijkstra on a grid
+- Click-and-drag editing:
+  - Put walls
+  - Set start and goal cells
+- Quick map tools:
+  - Random obstacles with a density slider
+  - Maze generator using a recursive backtracker
+- Animated playback with a speed slider
+- Live stats for each run:
+  - Time (ms)
+  - Number of visited nodes
+  - Path length (in cells)
+  - Relaxations (for Dijkstra)
+
+---
+
+## Tech Stack
+
+- Language: Java 17  
+- UI: JavaFX  
+- Build tool: Gradle (with the ./gradlew wrapper)
+
+---
+
+## Getting Started
+
+### 1. Requirements
+
+- Java 17 or newer installed
+- A terminal
+- JavaFX is pulled in via Gradle, so you don’t need to wire it manually
+
+
+---
+
+### 2. Run the app
+
+From the project root:
+
+    ./gradlew run
+
+If you get a “permission denied” error on macOS:
+
+    chmod +x gradlew
+    ./gradlew run
+
+
+---
+
+## How to use the visualizer
+
+### Editing the grid
+
+- Walls mode (default):
+  - Click or drag on the grid to toggle walls (blocked cells).
+- Set Start:
+  - Click to move the start position (teal ring).
+- Set Goal:
+  - Click to move the goal position (teal dot).
+
+---
+
+### Top toolbar controls
+
+- Algorithm: choose between BFS, DFS, and Dijkstra.
+- Rows / Cols: grid size.  
+  Change the numbers and click “Apply Size” to rebuild the grid.
+- Obstacles: wall density used by “Random Obstacles”.
+- Speed: how fast the animation plays back (this does not change the raw timing numbers).
+
+Buttons:
+
+- Apply Size: resize the grid using the current rows/cols.
+- Random Obstacles: create a new random grid with the chosen density.
+- Maze: generate a maze using a recursive backtracker.
+- Run: run the current algorithm and animate the search.
+
+---
+
+### Colors and legend
+
+- Teal outline: frontier / open set.
+- Gray cells: visited cells.
+- Teal square: final path from start to goal.
+- Teal ring: start.
+- Teal dot: goal.
+
+There is also a small legend inside the UI.
+
+---
+
+## Understanding the results
+
+After each run you’ll see a line like:
+
+    Run complete – 3.4 ms | visited 112 | path length 28 | relaxations 54
+
+What each part means:
+
+- Time (ms): raw time spent doing the search (not the animation).
+- Visited: how many grid cells the algorithm processed.
+- Path length: number of cells in the final path (includes start and goal).
+- Relaxations: only for Dijkstra. Every time Dijkstra finds a shorter distance to a node, it “relaxes” that edge and updates that node’s distance. This counts how many times that happened.
+
+Notes:
+
+- The Speed slider changes how fast you see the animation, but does not affect the measured time.
+- If there is no path from start to goal, the path length will be 0.
+
